@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cynet ROI Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">Cynet</div>
+      <div class="tagline">ROI Calculator</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Calculate Your Cybersecurity ROI</h1>
+      <p>See how consolidating your security stack with Cynet's AutoXDR platform can reduce costs, cut response times, and strengthen your security posture.</p>
+    </section>
+
+    <div class="calculator-container">
+      <!-- Step Indicators -->
+      <div class="steps">
+        <div class="step active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-label">Organization</span>
+        </div>
+        <div class="step" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-label">Current Stack</span>
+        </div>
+        <div class="step" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-label">Operations</span>
+        </div>
+        <div class="step" data-step="4">
+          <span class="step-num">4</span>
+          <span class="step-label">Results</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Organization Info -->
+      <div class="form-step active" id="step-1">
+        <h2>About Your Organization</h2>
+        <div class="form-group">
+          <label for="employees">Number of Employees</label>
+          <input type="number" id="employees" value="500" min="10" max="100000">
+          <span class="hint">Total employees in your organization</span>
+        </div>
+        <div class="form-group">
+          <label for="endpoints">Number of Endpoints</label>
+          <input type="number" id="endpoints" value="600" min="10" max="200000">
+          <span class="hint">Desktops, laptops, servers, and other managed devices</span>
+        </div>
+        <div class="form-group">
+          <label for="industry">Industry</label>
+          <select id="industry">
+            <option value="financial">Financial Services</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="technology" selected>Technology</option>
+            <option value="manufacturing">Manufacturing</option>
+            <option value="retail">Retail / E-Commerce</option>
+            <option value="government">Government</option>
+            <option value="education">Education</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <span></span>
+          <button class="btn btn-primary" onclick="nextStep(2)">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Current Security Stack -->
+      <div class="form-step" id="step-2">
+        <h2>Your Current Security Stack</h2>
+        <p class="section-desc">Select the security tools you currently use. Cynet consolidates these into a single platform.</p>
+
+        <div class="tools-grid">
+          <label class="tool-card">
+            <input type="checkbox" id="tool-edr" checked>
+            <div class="tool-body">
+              <div class="tool-icon">&#128737;</div>
+              <div class="tool-name">EDR</div>
+              <div class="tool-cost">
+                <label>Annual Cost</label>
+                <input type="number" id="cost-edr" value="45000" min="0">
+              </div>
+            </div>
+          </label>
+          <label class="tool-card">
+            <input type="checkbox" id="tool-ngav" checked>
+            <div class="tool-body">
+              <div class="tool-icon">&#128170;</div>
+              <div class="tool-name">NGAV</div>
+              <div class="tool-cost">
+                <label>Annual Cost</label>
+                <input type="number" id="cost-ngav" value="25000" min="0">
+              </div>
+            </div>
+          </label>
+          <label class="tool-card">
+            <input type="checkbox" id="tool-siem">
+            <div class="tool-body">
+              <div class="tool-icon">&#128200;</div>
+              <div class="tool-name">SIEM</div>
+              <div class="tool-cost">
+                <label>Annual Cost</label>
+                <input type="number" id="cost-siem" value="60000" min="0">
+              </div>
+            </div>
+          </label>
+          <label class="tool-card">
+            <input type="checkbox" id="tool-soar">
+            <div class="tool-body">
+              <div class="tool-icon">&#9889;</div>
+              <div class="tool-name">SOAR</div>
+              <div class="tool-cost">
+                <label>Annual Cost</label>
+                <input type="number" id="cost-soar" value="40000" min="0">
+              </div>
+            </div>
+          </label>
+          <label class="tool-card">
+            <input type="checkbox" id="tool-vuln" checked>
+            <div class="tool-body">
+              <div class="tool-icon">&#128269;</div>
+              <div class="tool-name">Vulnerability Mgmt</div>
+              <div class="tool-cost">
+                <label>Annual Cost</label>
+                <input type="number" id="cost-vuln" value="20000" min="0">
+              </div>
+            </div>
+          </label>
+          <label class="tool-card">
+            <input type="checkbox" id="tool-ueba">
+            <div class="tool-body">
+              <div class="tool-icon">&#128100;</div>
+              <div class="tool-name">UEBA</div>
+              <div class="tool-cost">
+                <label>Annual Cost</label>
+                <input type="number" id="cost-ueba" value="30000" min="0">
+              </div>
+            </div>
+          </label>
+          <label class="tool-card">
+            <input type="checkbox" id="tool-deception">
+            <div class="tool-body">
+              <div class="tool-icon">&#127917;</div>
+              <div class="tool-name">Deception Tech</div>
+              <div class="tool-cost">
+                <label>Annual Cost</label>
+                <input type="number" id="cost-deception" value="15000" min="0">
+              </div>
+            </div>
+          </label>
+          <label class="tool-card">
+            <input type="checkbox" id="tool-mdr">
+            <div class="tool-body">
+              <div class="tool-icon">&#128694;</div>
+              <div class="tool-name">MDR Service</div>
+              <div class="tool-cost">
+                <label>Annual Cost</label>
+                <input type="number" id="cost-mdr" value="80000" min="0">
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="nextStep(1)">&larr; Back</button>
+          <button class="btn btn-primary" onclick="nextStep(3)">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Operations -->
+      <div class="form-step" id="step-3">
+        <h2>Security Operations</h2>
+
+        <div class="form-group">
+          <label for="secteam">Security Team Size (FTEs)</label>
+          <input type="number" id="secteam" value="3" min="0" max="500">
+          <span class="hint">Number of full-time security staff</span>
+        </div>
+        <div class="form-group">
+          <label for="avg-salary">Average Security Analyst Salary ($)</label>
+          <input type="number" id="avg-salary" value="95000" min="0">
+        </div>
+        <div class="form-group">
+          <label for="alerts-day">Average Alerts per Day</label>
+          <input type="number" id="alerts-day" value="150" min="0" max="50000">
+        </div>
+        <div class="form-group">
+          <label for="mttr">Current Mean Time to Respond (hours)</label>
+          <input type="number" id="mttr" value="24" min="0" max="720" step="0.5">
+        </div>
+        <div class="form-group">
+          <label for="incidents-year">Estimated Security Incidents per Year</label>
+          <input type="number" id="incidents-year" value="12" min="0" max="1000">
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="nextStep(2)">&larr; Back</button>
+          <button class="btn btn-primary" onclick="calculateROI()">Calculate ROI &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Results -->
+      <div class="form-step" id="step-4">
+        <h2>Your ROI with Cynet</h2>
+
+        <div class="results-summary">
+          <div class="result-card highlight">
+            <div class="result-label">Total 3-Year Savings</div>
+            <div class="result-value" id="total-savings">$0</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">ROI Percentage</div>
+            <div class="result-value" id="roi-pct">0%</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">Payback Period</div>
+            <div class="result-value" id="payback">0 months</div>
+          </div>
+        </div>
+
+        <div class="results-breakdown">
+          <h3>Annual Savings Breakdown</h3>
+          <div class="breakdown-grid">
+            <div class="breakdown-item">
+              <div class="breakdown-icon">&#128176;</div>
+              <div class="breakdown-detail">
+                <div class="breakdown-label">Tool Consolidation Savings</div>
+                <div class="breakdown-value" id="save-tools">$0</div>
+                <div class="breakdown-desc">Replacing multiple point products with a unified platform</div>
+              </div>
+            </div>
+            <div class="breakdown-item">
+              <div class="breakdown-icon">&#9201;</div>
+              <div class="breakdown-detail">
+                <div class="breakdown-label">Operational Efficiency Gains</div>
+                <div class="breakdown-value" id="save-ops">$0</div>
+                <div class="breakdown-desc">Reduced alert fatigue and automated response</div>
+              </div>
+            </div>
+            <div class="breakdown-item">
+              <div class="breakdown-icon">&#128737;</div>
+              <div class="breakdown-detail">
+                <div class="breakdown-label">Breach Risk Reduction</div>
+                <div class="breakdown-value" id="save-breach">$0</div>
+                <div class="breakdown-desc">Lower expected breach costs through faster detection &amp; response</div>
+              </div>
+            </div>
+            <div class="breakdown-item">
+              <div class="breakdown-icon">&#128188;</div>
+              <div class="breakdown-detail">
+                <div class="breakdown-label">Reduced Management Overhead</div>
+                <div class="breakdown-value" id="save-mgmt">$0</div>
+                <div class="breakdown-desc">Less time spent managing vendors, integrations, and dashboards</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-comparison">
+          <h3>Cost Comparison (Annual)</h3>
+          <div class="comparison-bars">
+            <div class="bar-row">
+              <span class="bar-label">Current Stack</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-current" id="bar-current"></div>
+              </div>
+              <span class="bar-value" id="val-current">$0</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">With Cynet</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-cynet" id="bar-cynet"></div>
+              </div>
+              <span class="bar-value" id="val-cynet">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-metrics">
+          <h3>Operational Improvements</h3>
+          <div class="metrics-grid">
+            <div class="metric">
+              <div class="metric-value" id="metric-mttr">0h &rarr; 0h</div>
+              <div class="metric-label">Mean Time to Respond</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" id="metric-alerts">0%</div>
+              <div class="metric-label">Alert Reduction</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" id="metric-auto">0%</div>
+              <div class="metric-label">Automated Remediation</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" id="metric-coverage">0</div>
+              <div class="metric-label">Consolidated Tools</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="nextStep(3)">&larr; Adjust Inputs</button>
+          <button class="btn btn-primary" onclick="window.print()">Print Report</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>This calculator provides estimates based on industry benchmarks and the inputs provided. Actual results may vary. Contact Cynet for a tailored assessment.</p>
+  </footer>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
